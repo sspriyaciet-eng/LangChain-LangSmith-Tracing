@@ -1,9 +1,29 @@
 
 from langchain_openai import ChatOpenAI
+from dotenv import load_dotenv
+import os
 import time
 
 # ----------------------------------
-# 1. Initialize OpenAI Model
+# 1. Load Environment Variables
+# ----------------------------------
+
+load_dotenv()
+
+# Verify API key availability
+if not os.getenv("OPENAI_API_KEY"):
+    raise ValueError("OpenAI API key is missing!")
+
+if not os.getenv("LANGSMITH_API_KEY"):
+    raise ValueError("LangSmith API key is missing!")
+
+print("API keys loaded successfully!")
+print("LangSmith Tracing:", os.getenv("LANGSMITH_TRACING"))
+print("LangSmith Project:", os.getenv("LANGSMITH_PROJECT"))
+
+
+# ----------------------------------
+# 2. Initialize OpenAI Model
 # ----------------------------------
 
 llm = ChatOpenAI(
@@ -11,8 +31,9 @@ llm = ChatOpenAI(
     temperature=0
 )
 
+
 # ----------------------------------
-# 2. Define RTF Prompts
+# 3. Define RTF Prompts
 # ----------------------------------
 
 prompts = [
@@ -60,8 +81,9 @@ prompts = [
     """
 ]
 
+
 # ----------------------------------
-# 3. Execute Three RTF Prompts
+# 4. Execute Three RTF Prompts
 # ----------------------------------
 
 for i, prompt in enumerate(prompts, start=1):
@@ -100,5 +122,6 @@ for i, prompt in enumerate(prompts, start=1):
 
     except Exception as e:
         print("\nERROR:", str(e))
+
 
 print("\nAll three RTF prompt executions completed!")
